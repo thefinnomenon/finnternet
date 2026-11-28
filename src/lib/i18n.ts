@@ -85,6 +85,7 @@ const en = {
     'One corner of the internet, a few different languages: English, Spanish, Portuguese, and Italian.',
   aboutLink: 'Explore the writing',
   example: 'Demo article',
+  wavvyDescription: 'Find, create, and share short reaction audio.',
   instamosaicDescription:
     'Turn your Instagram photos into a mosaic of an image you choose.',
   faceReelDescription:
@@ -180,6 +181,8 @@ export const translations = {
       'Un rincón de internet en varios idiomas: inglés, español, portugués e italiano.',
     aboutLink: 'Explorar los artículos',
     example: 'Artículo de ejemplo',
+    wavvyDescription:
+      'Encuentra, crea y comparte audios cortos para reaccionar.',
     instamosaicDescription:
       'Convierte tus fotos de Instagram en un mosaico de la imagen que elijas.',
     faceReelDescription:
@@ -271,6 +274,7 @@ export const translations = {
       'Um cantinho da internet em alguns idiomas: inglês, espanhol, português e italiano.',
     aboutLink: 'Explorar os artigos',
     example: 'Artigo de exemplo',
+    wavvyDescription: 'Encontre, crie e compartilhe áudios curtos de reação.',
     instamosaicDescription:
       'Transforme suas fotos do Instagram em um mosaico da imagem que você escolher.',
     faceReelDescription:
@@ -363,6 +367,7 @@ export const translations = {
       'Un angolo di internet in più lingue: inglese, spagnolo, portoghese e italiano.',
     aboutLink: 'Esplora gli articoli',
     example: 'Articolo dimostrativo',
+    wavvyDescription: 'Trova, crea e condividi brevi reazioni audio.',
     instamosaicDescription:
       'Trasforma le tue foto di Instagram in un mosaico di un’immagine a tua scelta.',
     faceReelDescription:

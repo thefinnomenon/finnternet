@@ -34,9 +34,13 @@ const completionDate = completedOn
   ? new Intl.DateTimeFormat('en-US', {
       year: 'numeric',
       month: 'long',
-      day: 'numeric',
+      day: completedOn.length === 7 ? undefined : 'numeric',
       timeZone: 'UTC',
-    }).format(new Date(`${completedOn}T00:00:00Z`))
+    }).format(
+      new Date(
+        `${completedOn}${completedOn.length === 7 ? '-01' : ''}T00:00:00Z`,
+      ),
+    )
   : undefined;
 ---
 

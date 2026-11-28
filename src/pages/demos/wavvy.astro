@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import WavvyIcon from '../../components/demos/WavvyIcon.astro';
+import arnold from '../../assets/demos/wavvy/arnold.jpg';
+import patrick from '../../assets/demos/wavvy/patrick.png';
+import homer from '../../assets/demos/wavvy/homer.png';
+import sheldon from '../../assets/demos/wavvy/sheldon.jpg';
+import sparta from '../../assets/demos/wavvy/sparta.jpg';
+import { samples } from '../../lib/demos/wavvy/samples';
+import '../../styles/demos/wavvy.css';
+
+const artwork = {
+  'i-ll-be-back': arnold,
+  'is-mayonnaise-an-instrument': patrick,
+  doh: homer,
+  bazinga: sheldon,
+  'this-is-sparta': sparta,
+};
+
+const categories = [
+  'Funny',
+  'Celebration',
+  'Shock',
+  'Sarcasm',
+  'Memes',
+  'Sound Effects',
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Wavvy sample demo</title>
+    <script is:inline>
+      (() => {
+        let theme = matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+        try {
+          const saved = localStorage.getItem('finnternet-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch {
+          /* Follow the system theme when storage is unavailable. */
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/demos/wavvy/">
+        Wavvy
+      </a>
+      <nav class="header-actions" aria-label="Account and creation">
+        <button
+          class="language-button"
+          type="button"
+          disabled
+          aria-label="Português (unavailable in demo)"
+          title="Unavailable in this demo"
+        >
+          <WavvyIcon name="languages" size={16} /> PT
+        </button>
+        <button
+          class="create-button"
+          type="button"
+          disabled
+          title="Unavailable in this demo"
+        >
+          <WavvyIcon name="plus" size={17} /> Create
+        </button>
+        <button
+          class="account-button"
+          type="button"
+          disabled
+          aria-label="Account (unavailable in demo)"
+          title="Unavailable in this demo"
+        >
+          <WavvyIcon name="user" size={18} />
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="home-title">
+        <p class="eyebrow">Shareable reaction audio</p>
+        <h1 id="home-title">Find the perfect Wavv.</h1>
+        <p class="description">
+          Search, preview, and share short audio reactions in WhatsApp,
+          iMessage, Telegram, and Messenger.
+        </p>
+        <div class="search-form">
+          <label class="search-field">
+            <span class="sr-only">Search Wavvs</span>
+            <WavvyIcon name="search" />
+            <input
+              placeholder="Search memes, quotes, emotions, or situations"
+              disabled
+            />
+          </label>
+          <button class="search-button" type="button" disabled>
+            Search
+          </button>
+        </div>
+        <p class="demo-note">
+          Sample demo. Search, creation, and accounts are inactive.
+        </p>
+      </section>
+      <section class="categories" aria-labelledby="categories-title">
+        <h2 id="categories-title">Categories</h2>
+        <div class="category-list">
+          {categories.map((category) => (
+            <button type="button" disabled>
+              {category}
+            </button>
+          ))}
+        </div>
+      </section>
+      <section class="samples" aria-labelledby="samples-title">
+        <div>
+          <h2 id="samples-title">Popular Wavvs</h2>
+          <p class="sample-count">
+            Play and share five familiar film and TV reactions.
+          </p>
+        </div>
+        <div class="sample-grid">
+          {samples.map((sample, index) => (
+            <article class="sample-card" data-sample={sample.id}>
+              <div class="sample-art">
+                <Image
+                  src={artwork[sample.id]}
+                  alt={sample.character}
+                  widths={[320, 480, 640]}
+                  sizes="(max-width: 1023px) calc(50vw - 2rem), 357px"
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                />
+                <button
+                  class="play-button"
+                  type="button"
+                  data-playing="false"
+                  aria-label={`Play ${sample.title}`}
+                  aria-pressed="false"
+                >
+                  <WavvyIcon name="play" class="play-icon" size={22} />
+                  <WavvyIcon name="pause" class="pause-icon" size={22} />
+                </button>
+                <button
+                  class="share-button"
+                  type="button"
+                  aria-label={`Share ${sample.title}`}
+                  title="Share audio or download the MP3"
+                >
+                  <WavvyIcon name="share" />
+                </button>
+              </div>
+              <div class="sample-caption">
+                <h3>{sample.title}</h3>
+                <p>{sample.source}</p>
+              </div>
+              <audio
+                src={sample.audioUrl}
+                preload="metadata"
+                aria-label={sample.title}
+              ></audio>
+            </article>
+          ))}
+        </div>
+        <p
+          class="action-message"
+          role="status"
+          aria-live="polite"
+          id="action-message"
+        ></p>
+      </section>
+    </main>
+    <script>
+      import '../../lib/demos/wavvy/client';
+    </script>
+  </body>
+</html>

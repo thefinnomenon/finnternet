@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectLayout from '../../components/ProjectLayout.astro';
+import ProjectDetails from '../../components/ProjectDetails.astro';
+import ProjectDemo from '../../components/ProjectDemo.astro';
+
+const website = 'https://wavvy.cc/';
+const stack = [
+  {
+    label: 'Web',
+    tools: 'Next.js, React, TypeScript, Tailwind CSS, shadcn/ui',
+  },
+  { label: 'Data & search', tools: 'PostgreSQL, Prisma, pgvector, OpenAI' },
+  {
+    label: 'Audio processing',
+    tools: 'Node.js, FFmpeg, Cloud Run, Cloud Tasks',
+  },
+  {
+    label: 'Auth, storage & hosting',
+    tools: 'Better Auth, Cloudflare R2, Vercel',
+  },
+];
+const features = [
+  'Built a library of over 500,000 audio files.',
+  'Browse, search, and play short reaction sounds, memes, and sound effects.',
+  'Share audio files through the native share sheet, download them, or copy a Wavv’s link.',
+  'Create a Wavv from an uploaded file or a supported media link, with a preview and trim controls.',
+  'Process submissions in a background worker, with audio extraction, transcription, and AI-generated search metadata.',
+  'Combine text matching and semantic search to find sounds by their words, meaning, or situation.',
+  'Browse in English or Brazilian Portuguese, with protected tools for reviewing and managing the library.',
+];
+---
+
+<Base
+  title="Wavvy"
+  description="Find, create, and share short reaction audio."
+  locale="en"
+  path="projects/wavvy"
+  alternates={{ en: '/projects/wavvy/' }}
+>
+  <ProjectLayout>
+    <ProjectDetails
+      slot="details"
+      title="Wavvy"
+      description="A searchable library of short audio reactions called Wavvs. Find a sound for the moment, make your own clip, and share it in a conversation."
+      completedOn="2026-08"
+      website={website}
+      inactive
+      github="https://github.com/thefinnomenon/wavvy"
+      stack={stack}
+      features={features}
+    />
+    <ProjectDemo slot="demo" project="wavvy" />
+  </ProjectLayout>
+</Base>

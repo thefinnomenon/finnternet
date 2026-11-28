@@ -1,0 +1,33 @@
+---
+interface Props {
+  name: 'plus' | 'user' | 'search' | 'play' | 'pause' | 'share' | 'languages';
+  class?: string;
+  size?: number;
+}
+const { name, class: className, size = 20 } = Astro.props;
+const paths = {
+  plus: 'M12 5v14M5 12h14',
+  user: 'M20 21v-2a7 7 0 0 0-14 0v2M16 7a4 4 0 1 1-8 0a4 4 0 0 1 8 0',
+  search: 'm21 21-4.3-4.3M19 11a8 8 0 1 1-16 0a8 8 0 0 1 16 0',
+  play: 'm8 5 11 7-11 7V5Z',
+  pause: 'M8 5v14M16 5v14',
+  share:
+    'M21 5a3 3 0 1 1-6 0a3 3 0 0 1 6 0ZM9 12a3 3 0 1 1-6 0a3 3 0 0 1 6 0ZM21 19a3 3 0 1 1-6 0a3 3 0 0 1 6 0ZM8.6 10.5l6.8-4M8.6 13.5l6.8 4',
+  languages: 'm5 8 6 6m-7 0 6-6 2-4M2 4h12M7 2v2m7 18 5-11 5 11m-8-4h6',
+};
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={paths[name]} />
+</svg>

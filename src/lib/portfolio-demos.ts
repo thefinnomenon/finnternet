@@ -5,6 +5,7 @@ export const portfolioDemos = {
   whistle: { title: 'Whistle' },
   'graphql-algolia-transformer': { title: 'GraphQL Algolia Transformer' },
   creatorkitchen: { title: 'CreatorKitchen' },
+  wavvy: { title: 'Wavvy' },
 } as const;
 
 export type PortfolioDemoProject = keyof typeof portfolioDemos;
