@@ -1,7 +1,9 @@
 ---
 import Header from '../components/Header.astro';
 import PixelIcon from '../components/PixelIcon.astro';
+import Squeak from '../components/Squeak.astro';
 import { htmlLanguage, locales, translations, type Locale } from '../lib/i18n';
+import { contactEmailHref } from '../lib/portfolio';
 import '../styles/global.css';
 interface Props {
   title: string;
@@ -100,12 +102,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <footer class="site-footer">
       <div>
-        <span>{t.madeBy}</span>
+        <div class="site-footer-contact">
+          <span>{t.madeBy}</span>
+          <a href={contactEmailHref}>
+            <PixelIcon name="mail" size={15} />
+            {t.emailChris}
+          </a>
+        </div>
         <a href={locale === 'en' ? '/rss.xml' : `/${locale}/rss.xml`}>
           <PixelIcon name="rss" size={15} />
           {t.rss}
         </a>
       </div>
     </footer>
+    <Squeak locale={locale} path={path} alternates={alternates} />
   </body>
 </html>

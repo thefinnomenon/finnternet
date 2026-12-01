@@ -1,6 +1,6 @@
-export {};
-
-type Theme = 'light' | 'dark' | 'system';
+import { locales } from './i18n';
+import { rememberSiteLanguage, setSiteTheme } from './site-preferences';
+import type { Theme } from './squeak/actions';
 
 const dropdowns = Array.from(
   document.querySelectorAll<HTMLElement>('[data-header-dropdown]'),
@@ -93,7 +93,6 @@ const themeTrigger = document.querySelector(
   '.theme-dropdown [data-header-dropdown-trigger]',
 );
 const updateTheme = (mode: Theme) => {
-  document.documentElement.dataset.theme = mode;
   themeButtons.forEach((button) => {
     const selected = button.dataset.themeChoice === mode;
     button.setAttribute('aria-pressed', String(selected));
@@ -104,20 +103,28 @@ const updateTheme = (mode: Theme) => {
     }
   });
 };
-const initialTheme = document.documentElement.dataset.theme;
-updateTheme(
-  initialTheme === 'light' || initialTheme === 'dark' ? initialTheme : 'system',
-);
+const syncTheme = () => {
+  const mode = document.documentElement.dataset.theme;
+  updateTheme(mode === 'light' || mode === 'dark' ? mode : 'system');
+};
+syncTheme();
+new MutationObserver(syncTheme).observe(document.documentElement, {
+  attributeFilter: ['data-theme'],
+});
 themeButtons.forEach((button) => {
   button.addEventListener('click', () => {
     const mode = button.dataset.themeChoice;
     if (mode !== 'light' && mode !== 'dark' && mode !== 'system') return;
-    updateTheme(mode);
-    try {
-      if (mode === 'system') localStorage.removeItem('finnternet-theme');
-      else localStorage.setItem('finnternet-theme', mode);
-    } catch {
-      /* The current page can change theme without persistence. */
-    }
+    setSiteTheme(mode);
   });
 });
+document
+  .querySelectorAll<HTMLAnchorElement>('#language-dropdown a[lang]')
+  .forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const locale = locales.find((value) => value === link.lang);
+      if (locale) rememberSiteLanguage(locale);
+    });
+  });

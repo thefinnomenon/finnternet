@@ -1,0 +1,112 @@
+{
+  "sources": {
+    "home": {
+      "title": "Finnternet",
+      "href": "/"
+    },
+    "whistle": {
+      "title": "Whistle",
+      "href": "/work/whistle/"
+    },
+    "work-history": {
+      "title": "Chris Finn’s Work History",
+      "href": "/work/"
+    }
+  },
+  "projectExamples": {
+    "creatorkitchen": "A good example of rich text editing, publishing, and interactive educational content with inline audio.",
+    "facereel": "A good example of face matching and automated video generation.",
+    "graphql-algolia-transformer": "A good example of event-driven indexing and turning a GraphQL schema directive into search infrastructure.",
+    "guestography": "A good example of QR-based onboarding, photo and video uploads, and event galleries.",
+    "instamosaic": "A good example of image processing, media exports, and connecting a web product to print fulfillment.",
+    "wavvy": "A good example of semantic search, audio processing, and building a searchable media library."
+  },
+  "writingDestinations": {
+    "travel-iceland": ["Iceland", "Reykjavík", "Blue Lagoon", "Strokkur"],
+    "travel-london": ["London", "United Kingdom"],
+    "travel-london-pt-2": ["London", "United Kingdom"],
+    "travel-peru": ["Peru", "Lima", "Cusco", "Machu Picchu"],
+    "travel-puerto-rico": [
+      "Puerto Rico",
+      "San Juan",
+      "Culebra",
+      "El Yunque",
+      "Camuy Caverns"
+    ],
+    "travel-san-diego": ["San Diego", "California", "United States"],
+    "travel-spain": ["Spain", "Barcelona", "Madrid", "Toledo", "Valencia"],
+    "travel-tennessee": [
+      "Tennessee",
+      "Knoxville",
+      "Nashville",
+      "United States"
+    ],
+    "travel-texas-roadtrip": [
+      "Texas",
+      "Houston",
+      "Hondo",
+      "Midlothian",
+      "San Antonio",
+      "United States"
+    ],
+    "travel-toronto-roadtrip": ["Toronto", "Niagara Falls", "Canada"]
+  },
+  "facts": [
+    {
+      "id": "site-preferences",
+      "text": "The Finnternet header has language and color theme menus. The theme options are Light, Dark, and System. Site languages are English, Spanish, Brazilian Portuguese, and Italian.",
+      "sourceIds": ["home"]
+    },
+    {
+      "id": "work-availability",
+      "text": "Chris Finn is open to work and welcomes email about opportunities. Visitors can reach him directly using the email link.",
+      "sourceIds": ["work-contact"]
+    },
+    {
+      "id": "web-stack",
+      "text": "Chris commonly uses React, Next.js, and TypeScript for web apps. Wavvy, Guestography, InstaMosaic, FaceReel, and CreatorKitchen all list those technologies, with Vercel among their hosting or publishing tools.",
+      "sourceIds": [
+        "wavvy",
+        "guestography",
+        "instamosaic",
+        "facereel",
+        "creatorkitchen"
+      ]
+    },
+    {
+      "id": "media-processing",
+      "text": "Chris used FFmpeg in Wavvy, Guestography, InstaMosaic, and FaceReel. Wavvy lists it for audio processing, and the other three list it for image, video, or media processing.",
+      "sourceIds": ["wavvy", "guestography", "instamosaic", "facereel"]
+    },
+    {
+      "id": "postgresql-prisma",
+      "text": "Wavvy, InstaMosaic, and FaceReel list PostgreSQL and Prisma in their data stacks.",
+      "sourceIds": ["wavvy", "instamosaic", "facereel"]
+    },
+    {
+      "id": "wavvy-search",
+      "text": "Wavvy is a searchable library of short reaction audio clips. It lists OpenAI and pgvector in its data and search stack.",
+      "sourceIds": ["wavvy"]
+    },
+    {
+      "id": "instamosaic-demo",
+      "text": "InstaMosaic turns Instagram photos into a photo mosaic. The demo on Finnternet uses a preset example and precomputed results.",
+      "sourceIds": ["instamosaic"]
+    },
+    {
+      "id": "whistle-mobile-and-backend",
+      "text": "Chris founded Whistle LLC. Whistle is a good example of a live sports game with real-time data, scoring, and actionable mobile notifications. Its app used Expo, React Native, and TypeScript. Its backend used Node.js, Express, Firebase Auth, and Firestore.",
+      "sourceIds": ["whistle"]
+    },
+    {
+      "id": "paragraph-work",
+      "text": "As a senior software engineer at Paragraph, Chris built rich text editing, Stripe subscriptions, account management, and email features.",
+      "sourceIds": ["work-history"]
+    },
+    {
+      "id": "graphql-search-indexing",
+      "text": "Chris's GraphQL Algolia Transformer uses TypeScript, GraphQL, and AWS Amplify. Its indexing and search stack lists Python, AWS Lambda, DynamoDB Streams, AWS AppSync, and Algolia.",
+      "sourceIds": ["graphql-algolia-transformer"]
+    }
+  ]
+}

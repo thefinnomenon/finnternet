@@ -9,7 +9,9 @@
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": [
     "dist",
+    ".wrangler",
     "node_modules",
+    "src/worker.ts",
     "demos/creatorkitchen/vendor",
     "demos/creatorkitchen/original-entry.js",
     "public/demos/creatorkitchen/app"

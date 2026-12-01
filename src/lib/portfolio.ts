@@ -1,5 +1,8 @@
 import type { translations } from './i18n';
 
+export const contactEmail = 'chris@finnternet.com';
+export const contactEmailHref = `mailto:${contactEmail}` as const;
+
 interface WorkEntry {
   company: string;
   href?: string;

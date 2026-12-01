@@ -8,6 +8,7 @@ export default defineConfig(
     ignores: [
       'dist/**',
       '.astro/**',
+      '.wrangler/**',
       '.sites-runtime/**',
       'demos/creatorkitchen/vendor/**',
       'demos/creatorkitchen/.generated/**',

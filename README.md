@@ -1,6 +1,6 @@
 # Finnternet
 
-A static personal website with a retro desktop visual language. Built with Astro, Solid, TypeScript, and MDX. No database or runtime server is required.
+A personal website with a retro desktop visual language. Astro, Solid, TypeScript, and MDX generate the static site. A Cloudflare Worker handles Squeak's chat requests.
 
 ## Development
 
@@ -93,10 +93,18 @@ The header uses compact language and theme dropdowns, with Fmail at the far righ
 
 ## Hosting
 
-`npm run build` writes the complete static site to `dist/`. `wrangler.jsonc` deploys that directory to Cloudflare Workers Static Assets with static 404 handling. No runtime adapter, database, or server functions are required. Run `npm run deploy` after building and authenticating with Wrangler.
+`npm run build` writes the complete static site to `dist/`. `wrangler.jsonc` deploys that directory to Cloudflare Workers Static Assets with static 404 handling, and routes chat requests to the Worker. Run `npm run deploy` after building and authenticating with Wrangler.
 
 The live Cloudflare deployment is https://finnternet.chris-b92.workers.dev/. Cloudflare Workers Builds is connected to `thefinnomenon/finnternet`: pushes to `main` automatically build and deploy production, and other branches receive preview builds. The root directory is `/`, the build command is `npm run check && npm run build`, and the deploy command is `npm run deploy`. Cloudflare reads the Node version from `.node-version` and the npm version from `packageManager`. GitHub Actions independently runs formatting, lint, typechecking, and a production build on pushes and pull requests. The existing Notion issue-sync workflow is retained.
 
 `public/_redirects` preserves the old travel slugs and Notion UUID URLs. `public/_headers` caches hashed assets for a year; HTML uses Cloudflare's default revalidation. `vercel.json` disables new automatic deployments on the retired Vercel integration so a push cannot replace the old live site before the Cloudflare cutover.
 
 The original private review deployment uses a ChatGPT Sites URL, retained in `.openai/hosting.json`. The production canonical origin is now `https://finnternet.com`. Connect the custom domain to Cloudflare only after verifying the new deployment. Source migration and a repository push do not change DNS.
+
+## Squeak
+
+The Astro build assembles a public knowledge snapshot from the project catalog, work and education records, About copy, and published article metadata. Edit `src/data/squeak-facts.json` for curated skill summaries, project examples, and existing travel destinations. For a new travel post, add `locations` to its frontmatter, for example `locations: ['Lisbon', 'Portugal']`. Drafts and demo articles stay out of the snapshot. Update the curated facts when a change to a project makes a summary stale.
+
+Run `npm run build` and then `npx wrangler dev --local --ip 127.0.0.1` to try Squeak. Set `OPENAI_API_KEY` in your local `.dev.vars` for live replies. The Worker uses Vercel AI SDK Core to call the OpenAI Responses API directly, with the model specified by `SQUEAK_MODEL` in `wrangler.jsonc`. For deployment, set the key as a Worker secret. The Worker limits requests per incoming IP within each Cloudflare location.
+
+Squeak answers from the snapshot or requests a named action with typed arguments. Finnternet resolves the project or language route and runs the action in the browser. Clear commands can run immediately. Other action proposals are offered as buttons. To check the distinction, ask “Does this site have dark mode?” and then “Turn on dark mode.” The first should reply with text, and the second should change the theme and update its header control.

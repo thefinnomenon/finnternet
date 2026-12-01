@@ -7,7 +7,11 @@ import WorkHistory from './WorkHistory.astro';
 import EducationHistory from './EducationHistory.astro';
 import { locales, localePath, translations, type Locale } from '../lib/i18n';
 import { postsForLocale } from '../lib/posts';
-import { projectEntries } from '../lib/portfolio';
+import {
+  contactEmail,
+  contactEmailHref,
+  projectEntries,
+} from '../lib/portfolio';
 export type Section = 'writing' | 'work' | 'projects' | 'about';
 interface Props {
   locale: Locale;
@@ -89,6 +93,11 @@ const description =
                 <p>{t.aboutIntro}</p>
                 <p>{t.aboutBody}</p>
                 <p>{t.aboutLanguages}</p>
+                <p>
+                  <a class="text-link" href={contactEmailHref}>
+                    {contactEmail}
+                  </a>
+                </p>
                 <a class="text-link" href={localePath(locale, 'writing')}>
                   {t.aboutLink} <span aria-hidden="true">→</span>
                 </a>

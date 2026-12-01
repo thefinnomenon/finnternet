@@ -12,8 +12,9 @@
     "build": "npm run build:creatorkitchen && astro build",
     "preview": "astro preview --host 127.0.0.1",
     "deploy": "wrangler deploy",
-    "check": "astro check",
-    "test": "node --experimental-strip-types --test src/lib/fmail.test.ts src/lib/demos/*/*.test.ts demos/creatorkitchen/*.test.ts",
+    "precheck": "node -e \"require('node:fs').mkdirSync('.wrangler', { recursive: true })\" && wrangler types .wrangler/squeak-env.d.ts",
+    "check": "astro check && tsc --noEmit -p tsconfig.worker.json",
+    "test": "node --experimental-strip-types --test src/lib/fmail.test.ts src/lib/demos/*/*.test.ts src/lib/squeak/*.test.ts demos/creatorkitchen/*.test.ts",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -21,11 +22,14 @@
     "predev": "npm run build:creatorkitchen"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^4.0.126",
     "@astrojs/mdx": "^8.1.2",
     "@astrojs/solid-js": "^7.1.2",
+    "ai": "^7.0.186",
     "astro": "^7.4.5",
     "d3-geo": "^3.1.2",
-    "solid-js": "^1.9.13"
+    "solid-js": "^1.9.13",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",

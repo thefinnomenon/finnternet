@@ -16,6 +16,7 @@ const posts = defineCollection({
     demo: z.boolean().default(false),
     readingMinutes: z.number().int().positive(),
     tags: z.array(z.string()).default([]),
+    locations: z.array(z.string().trim().min(1)).default([]),
   }),
 });
 

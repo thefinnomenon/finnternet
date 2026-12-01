@@ -1,0 +1,277 @@
+---
+import { type Locale } from '../lib/i18n';
+import { squeakCopy } from '../lib/squeak/copy';
+import { maxMessageLength } from '../lib/squeak/protocol';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates: Partial<Record<Locale, string>> | undefined;
+}
+
+const { locale, path, alternates } = Astro.props;
+const copy = squeakCopy[locale];
+---
+
+<aside
+  data-squeak
+  data-locale={locale}
+  data-path={path}
+  data-alternates={alternates && JSON.stringify(alternates)}
+  data-error={copy.unavailable}
+>
+  <button
+    type="button"
+    class="squeak-launch"
+    data-launch
+    popovertarget="squeak-panel"
+    aria-controls="squeak-panel"
+    aria-expanded="false"
+  >
+    <img src="/squeak.png" width="36" height="30" alt="" />
+    <span data-open-label>{copy.open}</span>
+  </button>
+  <section
+    id="squeak-panel"
+    popover="auto"
+    role="dialog"
+    aria-labelledby="squeak-heading"
+  >
+    <div class="squeak-layout">
+      <header class="squeak-bar">
+        <img src="/squeak.png" width="36" height="30" alt="" />
+        <h2 id="squeak-heading">Squeak</h2>
+        <button
+          type="button"
+          data-close
+          popovertarget="squeak-panel"
+          popovertargetaction="hide"
+          aria-label={copy.close}
+        >
+          ×
+        </button>
+      </header>
+      <div class="squeak-conversation">
+        <p data-greeting>{copy.greeting}</p>
+        <ol data-log role="log" aria-label={copy.message}></ol>
+      </div>
+      <p class="squeak-status" data-status role="status"></p>
+      <form class="squeak-form" method="post" action="/api/chat">
+        <label class="squeak-label" for="squeak-message" data-message-label>
+          {copy.message}
+        </label>
+        <input
+          id="squeak-message"
+          name="message"
+          type="text"
+          placeholder={copy.placeholder}
+          maxlength={maxMessageLength}
+          required
+          autocomplete="off"
+          disabled
+        />
+        <button type="submit" disabled>
+          {copy.send}
+        </button>
+      </form>
+    </div>
+  </section>
+</aside>
+
+<script>
+  import { squeakSessionKey } from '../lib/squeak/copy';
+
+  const root = document.querySelector<HTMLElement>('[data-squeak]');
+  const panel = root?.querySelector<HTMLElement>('#squeak-panel');
+  if (root && panel) {
+    let loading = false;
+    const load = () => {
+      if (loading) return;
+      loading = true;
+      void import('../lib/squeak/client')
+        .then(({ bindSqueak }) => bindSqueak(root))
+        .catch(() => {
+          loading = false;
+          const status = root.querySelector('[data-status]');
+          if (status) status.textContent = root.dataset.error ?? '';
+        });
+    };
+    panel.addEventListener('beforetoggle', (event) => {
+      if (event instanceof ToggleEvent && event.newState === 'open') load();
+    });
+    panel.addEventListener('toggle', () => {
+      root
+        .querySelector('[data-launch]')
+        ?.setAttribute('aria-expanded', String(panel.matches(':popover-open')));
+    });
+    try {
+      const session = sessionStorage.getItem(squeakSessionKey);
+      const saved: unknown = session && JSON.parse(session);
+      if (
+        saved &&
+        typeof saved === 'object' &&
+        'open' in saved &&
+        saved.open === true
+      )
+        load();
+    } catch {
+      // Opening the chat still loads Squeak without saved state.
+    }
+  }
+</script>
+
+<style>
+  .squeak-launch,
+  #squeak-panel {
+    position: fixed;
+    inset-inline-end: max(var(--space-4), env(safe-area-inset-right));
+    color: var(--ink);
+    background: var(--surface);
+    border: var(--frame-width) solid var(--frame);
+    border-radius: var(--radius);
+    box-shadow: var(--window-shadow);
+  }
+  .squeak-launch {
+    inset-block-end: max(var(--space-4), env(safe-area-inset-bottom));
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 44px;
+    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+    font-family: var(--font-mono);
+    cursor: pointer;
+  }
+  img {
+    image-rendering: pixelated;
+  }
+  #squeak-panel {
+    inset-block: auto calc(4.7rem + env(safe-area-inset-bottom));
+    inset-inline-start: auto;
+    width: min(25rem, calc(100% - 2 * var(--space-4)));
+    margin: 0;
+    padding: 0;
+  }
+  .squeak-layout {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    max-block-size: min(
+      30rem,
+      calc(100dvh - 5.5rem - env(safe-area-inset-bottom))
+    );
+  }
+  .squeak-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+    background: var(--surface-muted);
+    border-block-end: 1px solid var(--frame);
+  }
+  .squeak-bar h2 {
+    flex: 1;
+    color: var(--ink);
+    font: 600 1rem var(--font-mono);
+  }
+  .squeak-bar button {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1.35rem;
+    line-height: 1;
+    background: transparent;
+    border: 0;
+  }
+  .squeak-conversation {
+    overflow-y: auto;
+    padding: var(--space-3);
+    overflow-wrap: anywhere;
+    font-size: 0.95rem;
+  }
+  [data-log] {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+  [data-log]:not(:empty) {
+    margin-block-start: var(--space-3);
+  }
+  [data-log] :global(li) {
+    padding: var(--space-2);
+    background: var(--surface-muted);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    white-space: pre-wrap;
+  }
+  [data-log] :global(li[data-role='user']) {
+    justify-self: end;
+    max-inline-size: 90%;
+    background: var(--surface-raised);
+  }
+  [data-log] :global(ul) {
+    margin-block-start: var(--space-1);
+    padding-inline-start: var(--space-5);
+    font-size: 0.875rem;
+  }
+  [data-log] :global(ul li) {
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  [data-log] :global([data-action-choice]) {
+    min-height: 44px;
+    margin-block-start: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--frame);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  [data-log] :global([data-action-choice]:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+  .squeak-status:not(:empty) {
+    padding: 0 var(--space-3) var(--space-2);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .squeak-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border-block-start: 1px solid var(--rule);
+  }
+  .squeak-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .squeak-form input,
+  .squeak-form button {
+    min-height: 44px;
+    padding: var(--space-2);
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--frame);
+    border-radius: var(--radius);
+  }
+  .squeak-form button,
+  .squeak-bar button {
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .squeak-form button:disabled {
+    color: var(--muted);
+    cursor: wait;
+  }
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+</style>
