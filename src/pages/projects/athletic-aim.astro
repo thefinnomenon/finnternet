@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ProjectLayout from '../../components/ProjectLayout.astro';
 import ProjectDetails from '../../components/ProjectDetails.astro';
 import ProjectDemo from '../../components/ProjectDemo.astro';
+import { contactEmailHref } from '../../lib/portfolio';
 
 const stack = [
   { label: 'Original landing page', tools: 'Next.js, React, TypeScript, CSS' },
@@ -33,7 +34,23 @@ const features = [
       website="https://finnternet.com/demos/athletic-aim/"
       stack={stack}
       features={features}
-    />
+    >
+      <p slot="note" class="project-note">
+        Know someone at a sports stadium? I’d love an introduction 😜{' '}
+        <a href={contactEmailHref}>Reach out.</a>
+      </p>
+    </ProjectDetails>
     <ProjectDemo slot="demo" project="athletic-aim" />
   </ProjectLayout>
 </Base>
+
+<style>
+  .project-note {
+    margin-top: var(--space-4);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .project-note a {
+    color: var(--link);
+  }
+</style>

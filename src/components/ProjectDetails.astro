@@ -67,6 +67,7 @@ const completionDate = completedOn
         </div>
       )}
       <p class="project-description">{description}</p>
+      <slot name="note" />
       <dl class="project-links">
         {completedOn && (
           <div>
