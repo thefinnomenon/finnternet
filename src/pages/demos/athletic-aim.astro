@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+import AthleticAimBrand from '../../components/demos/AthleticAimBrand.astro';
+import hero from '../../assets/demos/athletic-aim/sports-shrine.png';
+import football from '../../assets/demos/athletic-aim/football.png';
+import basketball from '../../assets/demos/athletic-aim/basketball.png';
+import hockey from '../../assets/demos/athletic-aim/hockey.png';
+import soccer from '../../assets/demos/athletic-aim/soccer.png';
+import '../../styles/demos/athletic-aim.css';
+
+const sports = [
+  {
+    name: 'The Red Zone',
+    sport: 'Football',
+    className: 'football',
+    image: football,
+  },
+  {
+    name: 'The Paint',
+    sport: 'Basketball',
+    className: 'basketball',
+    image: basketball,
+  },
+  { name: 'The Crease', sport: 'Hockey', className: 'hockey', image: hockey },
+  { name: 'The Box', sport: 'Soccer', className: 'soccer', image: soccer },
+];
+
+const benefits = [
+  'GAME DAY ENERGY',
+  'FRESHER RESTROOMS',
+  'A BETTER AIM',
+  'BUILT FOR FANS',
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <meta
+      name="description"
+      content="Sports-themed urinal pads that turn an ordinary restroom visit into game time."
+    />
+    <title>Athletic Aim | Make Every Visit a Game</title>
+  </head>
+  <body>
+    <main>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Athletic Aim home">
+          <AthleticAimBrand id="header" />
+          ATHLETIC AIM
+        </a>
+      </nav>
+
+      <section class="hero" id="top">
+        <div class="hero-visual hero-visual-shrine">
+          <Image
+            src={hero}
+            alt="A modern urinal presented like a championship display inside a stadium"
+            layout="none"
+            loading="eager"
+            fetchpriority="high"
+            widths={[640, 960, 1440, 1920]}
+            sizes="100vw"
+          />
+        </div>
+        <div class="hero-copy">
+          <h1>
+            BRING THE GAME
+            <br />
+            TO YOUR <br class="desktop-break" />
+            <span>RESTROOM.</span>
+          </h1>
+          <p class="lede">
+            Sports-themed urinal pads designed to bring game-day energy,
+            friendly competition, and better aim to every visit.
+          </p>
+          <div class="actions">
+            <a
+              class="button primary"
+              href="mailto:chris@athleticaim.com?subject=I%20want%20Athletic%20Aim"
+            >
+              Get in the game
+            </a>
+            <a class="button secondary" href="#lineup">
+              See the lineup
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Product benefits" tabindex={0}>
+        <div class="ticker-track">
+          {[false, true].map((duplicate) => (
+            <div class="ticker-group" aria-hidden={duplicate || undefined}>
+              {benefits.map((benefit) => (
+                <span class="ticker-item">
+                  <span>{benefit}</span>
+                  <i aria-hidden="true">★</i>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="aim-break">
+        <div class="aim-section-mark" aria-hidden="true">
+          <AthleticAimBrand id="section" />
+        </div>
+        <div class="aim-copy">
+          <h2>
+            GIVE THEM SOMETHING TO <span>AIM FOR.</span>
+          </h2>
+          <p>
+            Turns out, putting the game on the line keeps more of the action on
+            the field and less of it everywhere else.
+          </p>
+        </div>
+        <p class="aim-callout">
+          <b>BETTER AIM.</b>
+          <br />
+          LESS SPRAY.
+          <br />
+          <b>MORE GLORY.</b>
+        </p>
+      </section>
+
+      <section class="lineup" id="lineup">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Pick your sport</p>
+            <h2>THE STARTING LINEUP</h2>
+            <p class="section-lede">
+              Choose the sport that fits your venue, event, or fan base.
+            </p>
+          </div>
+        </div>
+        <div class="cards">
+          {sports.map((sport) => (
+            <article class={`sport-card ${sport.className}`}>
+              <div class="card-product">
+                <Image
+                  src={sport.image}
+                  alt={`${sport.sport} Athletic Aim urinal pad`}
+                  widths={[320, 480, 640, 960]}
+                  layout="none"
+                  loading="lazy"
+                  sizes="(max-width: 600px) 78vw, (max-width: 1050px) 38vw, 20vw"
+                />
+              </div>
+              <div class="card-copy">
+                <h3>{sport.name}</h3>
+                <p>{sport.sport}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="cta">
+        <p class="eyebrow">One small restroom upgrade.</p>
+        <h2>
+          A WHOLE NEW
+          <br />
+          BALLGAME.
+        </h2>
+        <a
+          class="button light"
+          href="mailto:chris@athleticaim.com?subject=Athletic%20Aim%20order%20inquiry"
+        >
+          Contact us
+        </a>
+      </section>
+
+      <footer>
+        <a class="brand" href="#top">
+          <AthleticAimBrand id="footer" />
+          ATHLETIC AIM
+        </a>
+        <p>Sports belong everywhere.</p>
+      </footer>
+    </main>
+  </body>
+</html>

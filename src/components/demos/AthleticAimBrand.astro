@@ -1,0 +1,32 @@
+---
+interface Props {
+  id: string;
+}
+const clipId = `athletic-aim-${Astro.props.id}-clip`;
+---
+
+<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+  <defs>
+    <clipPath id={clipId}>
+      <circle cx="20" cy="20" r="18" />
+    </clipPath>
+  </defs>
+  <circle class="brand-mark-disc" cx="20" cy="20" r="18" />
+  <g class="brand-mark-sights" clip-path={`url(#${clipId})`}>
+    <rect x="17.5" y="2" width="5" height="36" />
+    <rect x="2" y="17.5" width="36" height="5" />
+  </g>
+  <circle class="brand-mark-ring" cx="20" cy="20" r="13" />
+  <circle class="brand-mark-center" cx="20" cy="20" r="9" />
+  <g class="brand-mark-drain">
+    <circle cx="20" cy="15" r="1" />
+    <circle cx="23.5" cy="16.5" r="1" />
+    <circle cx="25" cy="20" r="1" />
+    <circle cx="23.5" cy="23.5" r="1" />
+    <circle cx="20" cy="25" r="1" />
+    <circle cx="16.5" cy="23.5" r="1" />
+    <circle cx="15" cy="20" r="1" />
+    <circle cx="16.5" cy="16.5" r="1" />
+    <circle cx="20" cy="20" r="1" />
+  </g>
+</svg>

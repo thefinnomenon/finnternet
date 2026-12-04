@@ -2,6 +2,7 @@ import { demoProjects } from './demo-projects';
 
 export const portfolioDemos = {
   ...demoProjects,
+  'athletic-aim': { title: 'Athletic Aim' },
   whistle: { title: 'Whistle' },
   'graphql-algolia-transformer': { title: 'GraphQL Algolia Transformer' },
   creatorkitchen: { title: 'CreatorKitchen' },

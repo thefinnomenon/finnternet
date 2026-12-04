@@ -14,6 +14,7 @@
     }
   },
   "projectExamples": {
+    "athletic-aim": "A sports-themed urinal pad concept with a four-sport lineup and its original product landing page hosted on Finnternet. It accepts inquiries by email, without an online checkout.",
     "creatorkitchen": "A good example of rich text editing, publishing, and interactive educational content with inline audio.",
     "facereel": "A good example of face matching and automated video generation.",
     "graphql-algolia-transformer": "A good example of event-driven indexing and turning a GraphQL schema directive into search infrastructure.",

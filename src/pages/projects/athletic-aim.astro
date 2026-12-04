@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectLayout from '../../components/ProjectLayout.astro';
+import ProjectDetails from '../../components/ProjectDetails.astro';
+import ProjectDemo from '../../components/ProjectDemo.astro';
+
+const stack = [
+  { label: 'Original landing page', tools: 'Next.js, React, TypeScript, CSS' },
+  {
+    label: 'Portfolio hosting',
+    tools: 'Astro, Cloudflare Workers Static Assets',
+  },
+];
+const features = [
+  'Sports-themed urinal pads for venues, events, and fans.',
+  'A four-sport lineup featuring football, basketball, hockey, and soccer.',
+  'A responsive product landing page with email inquiries.',
+];
+---
+
+<Base
+  title="Athletic Aim"
+  description="Sports-themed urinal pads that bring game-day energy to restrooms."
+  locale="en"
+  path="projects/athletic-aim"
+  alternates={{ en: '/projects/athletic-aim/' }}
+>
+  <ProjectLayout>
+    <ProjectDetails
+      slot="details"
+      title="Athletic Aim"
+      description="Sports-themed urinal pads designed to bring game-day energy, friendly competition, and better aim to every visit."
+      website="https://finnternet.com/demos/athletic-aim/"
+      stack={stack}
+      features={features}
+    />
+    <ProjectDemo slot="demo" project="athletic-aim" />
+  </ProjectLayout>
+</Base>

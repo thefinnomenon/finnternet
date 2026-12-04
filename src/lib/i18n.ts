@@ -86,6 +86,8 @@ const en = {
     'One corner of the internet, a few different languages: English, Spanish, Portuguese, and Italian.',
   aboutLink: 'Explore the writing',
   example: 'Demo article',
+  athleticAimDescription:
+    'Sports-themed urinal pads that bring game-day energy to restrooms.',
   wavvyDescription: 'Find, create, and share short reaction audio.',
   instamosaicDescription:
     'Turn your Instagram photos into a mosaic of an image you choose.',
@@ -183,6 +185,8 @@ export const translations = {
       'Un rincón de internet en varios idiomas: inglés, español, portugués e italiano.',
     aboutLink: 'Explorar los artículos',
     example: 'Artículo de ejemplo',
+    athleticAimDescription:
+      'Alfombrillas para urinarios con temática deportiva que llevan la emoción del partido al baño.',
     wavvyDescription:
       'Encuentra, crea y comparte audios cortos para reaccionar.',
     instamosaicDescription:
@@ -277,6 +281,8 @@ export const translations = {
       'Um cantinho da internet em alguns idiomas: inglês, espanhol, português e italiano.',
     aboutLink: 'Explorar os artigos',
     example: 'Artigo de exemplo',
+    athleticAimDescription:
+      'Telas para mictórios com temas esportivos que levam a energia do jogo ao banheiro.',
     wavvyDescription: 'Encontre, crie e compartilhe áudios curtos de reação.',
     instamosaicDescription:
       'Transforme suas fotos do Instagram em um mosaico da imagem que você escolher.',
@@ -371,6 +377,8 @@ export const translations = {
       'Un angolo di internet in più lingue: inglese, spagnolo, portoghese e italiano.',
     aboutLink: 'Esplora gli articoli',
     example: 'Articolo dimostrativo',
+    athleticAimDescription:
+      'Tappetini per orinatoi a tema sportivo che portano l’energia della partita in bagno.',
     wavvyDescription: 'Trova, crea e condividi brevi reazioni audio.',
     instamosaicDescription:
       'Trasforma le tue foto di Instagram in un mosaico di un’immagine a tua scelta.',
