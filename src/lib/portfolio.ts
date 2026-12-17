@@ -112,6 +112,11 @@ export const educationEntries = [
 
 export const projectEntries = [
   {
+    title: 'HeyNico',
+    href: '/projects/heynico/',
+    descriptionKey: 'heyNicoDescription',
+  },
+  {
     title: 'Athletic Aim',
     href: '/projects/athletic-aim/',
     descriptionKey: 'athleticAimDescription',

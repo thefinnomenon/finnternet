@@ -5,10 +5,12 @@ interface Props {
   title: string;
   description: string;
   experience?: { role: string; startedOn: string; endedOn: string };
+  development?: { label: string; startedOn: string; endedOn?: string };
   completedOn?: string;
-  website: string;
+  standalone?: boolean;
+  website?: string;
   inactive?: boolean;
-  github?: string;
+  github?: string | false;
   stack: { label: string; tools: string }[];
   features: string[];
 }
@@ -17,19 +19,24 @@ const {
   title,
   description,
   experience,
+  development,
   completedOn,
+  standalone = false,
   website,
   inactive = false,
   github,
   stack,
   features,
 } = Astro.props;
-const domain = new URL(website).hostname;
-const experienceDateFormat = new Intl.DateTimeFormat('en-US', {
+const domain = website && new URL(website).hostname;
+const Panel = standalone ? 'article' : 'aside';
+const monthFormat = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   month: 'short',
   timeZone: 'UTC',
 });
+const formatMonth = (month: string) =>
+  monthFormat.format(new Date(`${month}-01T00:00:00Z`));
 const completionDate = completedOn
   ? new Intl.DateTimeFormat('en-US', {
       year: 'numeric',
@@ -44,7 +51,10 @@ const completionDate = completedOn
   : undefined;
 ---
 
-<aside class="project-details" aria-labelledby="project-title">
+<Panel
+  class:list={['project-details', { standalone }]}
+  aria-labelledby="project-title"
+>
   <Window title="Project details">
     <div class="project-summary">
       <h1 id="project-title">{title}</h1>
@@ -53,15 +63,11 @@ const completionDate = completedOn
           <p class="project-role">{experience.role}</p>
           <p class="project-dates">
             <time datetime={experience.startedOn}>
-              {experienceDateFormat.format(
-                new Date(`${experience.startedOn}-01T00:00:00Z`),
-              )}
+              {formatMonth(experience.startedOn)}
             </time>
             {' – '}
             <time datetime={experience.endedOn}>
-              {experienceDateFormat.format(
-                new Date(`${experience.endedOn}-01T00:00:00Z`),
-              )}
+              {formatMonth(experience.endedOn)}
             </time>
           </p>
         </div>
@@ -69,6 +75,26 @@ const completionDate = completedOn
       <p class="project-description">{description}</p>
       <slot name="note" />
       <dl class="project-links">
+        {development && (
+          <div>
+            <dt>{development.label}</dt>
+            <dd>
+              <span>
+                <time datetime={development.startedOn}>
+                  {formatMonth(development.startedOn)}
+                </time>
+                {' – '}
+                {development.endedOn ? (
+                  <time datetime={development.endedOn}>
+                    {formatMonth(development.endedOn)}
+                  </time>
+                ) : (
+                  'Present'
+                )}
+              </span>
+            </dd>
+          </div>
+        )}
         {completedOn && (
           <div>
             <dt>Completed</dt>
@@ -77,34 +103,42 @@ const completionDate = completedOn
             </dd>
           </div>
         )}
+        {website && (
+          <div>
+            <dt>Website</dt>
+            <dd>
+              {inactive ? (
+                <span class="project-domain">{domain}</span>
+              ) : (
+                <a href={website}>{domain}</a>
+              )}
+              <span class="project-status">
+                {inactive ? '(inactive)' : '(active)'}
+              </span>
+            </dd>
+          </div>
+        )}
         <div>
-          <dt>Website</dt>
-          <dd>
-            {inactive ? (
-              <span class="project-domain">{domain}</span>
-            ) : (
-              <a href={website}>{domain}</a>
-            )}
-            <span class="project-status">
-              {inactive ? '(inactive)' : '(active)'}
-            </span>
-          </dd>
-        </div>
-        <div>
-          <dt>GitHub</dt>
+          <dt>{github === false ? 'Source' : 'GitHub'}</dt>
           <dd>
             {github ? (
               <a href={github} target="_blank" rel="noopener noreferrer">
                 Source code
               </a>
             ) : (
-              <span class="project-private">Not public yet</span>
+              <span class="project-private">
+                {github === false ? 'Private' : 'Not public yet'}
+              </span>
             )}
           </dd>
         </div>
       </dl>
     </div>
-    <details class="project-breakdown" data-project-breakdown>
+    <details
+      class="project-breakdown"
+      open={standalone}
+      data-project-breakdown={standalone ? undefined : ''}
+    >
       <summary>Tech stack &amp; highlights</summary>
       <div class="project-breakdown-content">
         <section aria-labelledby="project-stack-title">
@@ -129,11 +163,31 @@ const completionDate = completedOn
       </div>
     </details>
   </Window>
-</aside>
+</Panel>
 
 <style>
   .project-details {
     min-width: 0;
+  }
+  .standalone {
+    width: min(800px, calc(100% - var(--space-8)));
+    margin: var(--space-8) auto var(--space-10);
+  }
+  @media (min-width: 720px) {
+    .standalone .project-description {
+      max-width: none;
+    }
+    .standalone .project-links {
+      grid-template-columns: max-content max-content;
+      column-gap: var(--space-10);
+    }
+    .standalone .project-links > div {
+      grid-template-columns: max-content max-content;
+    }
+    .standalone .project-breakdown-content {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: var(--space-8);
+    }
   }
   .project-details :global(.window-body) {
     padding: 22px;
@@ -160,7 +214,8 @@ const completionDate = completedOn
     color: var(--muted);
     font: 0.8rem/1.6 var(--font-mono);
   }
-  .project-dates time {
+  .project-dates time,
+  .project-links span time {
     white-space: nowrap;
   }
   .project-links {

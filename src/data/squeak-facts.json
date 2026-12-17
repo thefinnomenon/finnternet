@@ -19,6 +19,7 @@
     "facereel": "A good example of face matching and automated video generation.",
     "graphql-algolia-transformer": "A good example of event-driven indexing and turning a GraphQL schema directive into search infrastructure.",
     "guestography": "A good example of QR-based onboarding, photo and video uploads, and event galleries.",
+    "heynico": "Chris is building HeyNico for language practice through WhatsApp messages, voice notes and calls. It uses learner history to revisit vocabulary, grammar and pronunciation. The source code is private and there is no public demo.",
     "instamosaic": "A good example of image processing, media exports, and connecting a web product to print fulfillment.",
     "wavvy": "A good example of semantic search, audio processing, and building a searchable media library."
   },

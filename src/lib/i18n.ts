@@ -86,6 +86,8 @@ const en = {
     'One corner of the internet, a few different languages: English, Spanish, Portuguese, and Italian.',
   aboutLink: 'Explore the writing',
   example: 'Demo article',
+  heyNicoDescription:
+    'An AI language tutor for WhatsApp, currently in development.',
   athleticAimDescription:
     'Sports-themed urinal pads that bring game-day energy to restrooms.',
   wavvyDescription: 'Find, create, and share short reaction audio.',
@@ -185,6 +187,8 @@ export const translations = {
       'Un rincón de internet en varios idiomas: inglés, español, portugués e italiano.',
     aboutLink: 'Explorar los artículos',
     example: 'Artículo de ejemplo',
+    heyNicoDescription:
+      'Un tutor de idiomas con IA para WhatsApp, en desarrollo.',
     athleticAimDescription:
       'Alfombrillas para urinarios con temática deportiva que llevan la emoción del partido al baño.',
     wavvyDescription:
@@ -281,6 +285,8 @@ export const translations = {
       'Um cantinho da internet em alguns idiomas: inglês, espanhol, português e italiano.',
     aboutLink: 'Explorar os artigos',
     example: 'Artigo de exemplo',
+    heyNicoDescription:
+      'Um tutor de idiomas com IA para WhatsApp, em desenvolvimento.',
     athleticAimDescription:
       'Telas para mictórios com temas esportivos que levam a energia do jogo ao banheiro.',
     wavvyDescription: 'Encontre, crie e compartilhe áudios curtos de reação.',
@@ -377,6 +383,8 @@ export const translations = {
       'Un angolo di internet in più lingue: inglese, spagnolo, portoghese e italiano.',
     aboutLink: 'Esplora gli articoli',
     example: 'Articolo dimostrativo',
+    heyNicoDescription:
+      'Un tutor di lingue con IA per WhatsApp, in fase di sviluppo.',
     athleticAimDescription:
       'Tappetini per orinatoi a tema sportivo che portano l’energia della partita in bagno.',
     wavvyDescription: 'Trova, crea e condividi brevi reazioni audio.',

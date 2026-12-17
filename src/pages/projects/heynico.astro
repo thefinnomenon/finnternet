@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectDetails from '../../components/ProjectDetails.astro';
+
+const stack = [
+  { label: 'Backend', tools: 'TypeScript, Node.js, PostgreSQL' },
+  { label: 'Messaging and calls', tools: 'WhatsApp Cloud API, WebRTC' },
+  {
+    label: 'AI and speech',
+    tools: 'OpenAI Responses API, OpenAI Realtime API, Azure Speech SDK',
+  },
+];
+const features = [
+  'Switch between messages, voice notes and calls without losing your progress.',
+  'The learner model is designed to track each word and grammar pattern across reading, listening, writing and speaking.',
+  'Nico can pinpoint individual sounds you repeatedly mispronounce.',
+  'Conversations introduce useful new words just above your level and revisit familiar ones in fresh contexts.',
+  'Nico explains new grammar using patterns from languages you already speak.',
+];
+---
+
+<Base
+  title="HeyNico"
+  description="An AI language tutor for WhatsApp that adapts conversation practice to each learner."
+  locale="en"
+  path="projects/heynico"
+  alternates={{ en: '/projects/heynico/' }}
+>
+  <ProjectDetails
+    standalone
+    title="HeyNico"
+    description="I’m building an AI language tutor for WhatsApp. You might recognize a word when you read it and still draw a blank when you need it in conversation. Nico uses that gap to decide what to practice next."
+    development={{ label: 'Timeline', startedOn: '2026-09' }}
+    github={false}
+    stack={stack}
+    features={features}
+  />
+</Base>
